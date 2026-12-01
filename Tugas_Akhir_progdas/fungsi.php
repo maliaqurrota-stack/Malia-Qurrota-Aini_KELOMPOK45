@@ -1,10 +1,7 @@
 <?php
-// Modul 1: variabel dan array
 $daftar_golongan = ['A', 'B', 'AB', 'O'];
 $file_data = __DIR__ . '/data.json';
 
-// Modul 4: function
-// Modul 2: pengkondisian (if). Hasil kosong berarti layak donor.
 function cekKelayakan($usia, $berat, $hb)
 {
     $alasan = [];
@@ -18,10 +15,9 @@ function cekKelayakan($usia, $berat, $hb)
     if ($hb < 12.5 || $hb > 17) {
         $alasan[] = 'Hemoglobin harus 12,5-17 g/dL.';
     }
-    return $alasan;
+    return $alasan; 
 }
 
-// Modul 2: if - else if - else
 function statusStok($jumlah)
 {
     if ($jumlah <= 5) {

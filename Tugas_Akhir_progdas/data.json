@@ -1,18 +1,32 @@
 {
     "stok": {
-        "A": 10,
+        "A": 11,
         "B": 10,
-        "AB": 5,
-        "O": 12
+        "AB": 6,
+        "O": 13
     },
-    "antrean": [
+    "antrean": [],
+    "riwayat": [
         {
             "nama": "Malahananragilius",
             "usia": 20,
             "berat": 50,
             "hb": 13,
             "golongan": "A"
+        },
+        {
+            "nama": "Budi",
+            "usia": 20,
+            "berat": 50,
+            "hb": 16,
+            "golongan": "O"
+        },
+        {
+            "nama": "Sari",
+            "usia": 18,
+            "berat": 52,
+            "hb": 16,
+            "golongan": "AB"
         }
-    ],
-    "riwayat": []
+    ]
 }

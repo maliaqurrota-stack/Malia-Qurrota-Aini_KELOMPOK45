@@ -86,6 +86,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </section>
 
 <section>
+    <h2>Diagram stok darah</h2>
+    <?php
+    $maks        = max(1, max($data['stok']));
+    $langkah     = (int) ceil($maks / 5);   // selisih angka di sumbu Y
+    $skala       = $langkah * 5;            // nilai tertinggi di sumbu Y
+    $tinggiArea  = 200;                     // tinggi area grafik (piksel)
+    $lebarSlot   = 420 / count($data['stok']);
+    ?>
+    <svg viewBox="0 0 500 260" class="grafik" role="img"
+         aria-label="Diagram batang stok darah per golongan">
+
+        <!-- garis bantu dan angka sumbu Y -->
+        <?php for ($i = 0; $i <= 5; $i++): ?>
+            <?php $y = 220 - ($i / 5 * $tinggiArea); ?>
+            <line x1="50" y1="<?= $y ?>" x2="480" y2="<?= $y ?>" class="grid"/>
+            <text x="44" y="<?= $y + 4 ?>" class="sumbu"><?= $i * $langkah ?></text>
+        <?php endfor; ?>
+
+        <!-- batang tiap golongan -->
+        <?php $n = 0; ?>
+        <?php foreach ($data['stok'] as $gol => $jumlah): ?>
+            <?php
+            $tinggi = $jumlah / $skala * $tinggiArea;
+            $lebar  = $lebarSlot * 0.6;
+            $x      = 55 + $n * $lebarSlot + $lebarSlot * 0.2;
+            $y      = 220 - $tinggi;
+            $tengah = $x + $lebar / 2;
+            ?>
+            <rect x="<?= round($x, 1) ?>" y="<?= round($y, 1) ?>"
+                  width="<?= round($lebar, 1) ?>" height="<?= round($tinggi, 1) ?>"
+                  rx="4" class="svg-<?= strtolower(statusStok($jumlah)) ?>">
+                <title><?= $gol ?>: <?= $jumlah ?> kantong</title>
+            </rect>
+            <text x="<?= round($tengah, 1) ?>" y="<?= round($y - 6, 1) ?>" class="nilai"><?= $jumlah ?></text>
+            <text x="<?= round($tengah, 1) ?>" y="240" class="label-gol"><?= $gol ?></text>
+            <?php $n++; ?>
+        <?php endforeach; ?>
+    </svg>
+    
+    <p class="sub">Sumbu vertikal: jumlah kantong darah.</p>
+</section>
+
+<section>
     <h2>Daftar donor</h2>
     <form method="post">
         <input type="hidden" name="aksi" value="daftar">

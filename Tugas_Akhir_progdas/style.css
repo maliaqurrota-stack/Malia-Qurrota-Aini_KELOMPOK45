@@ -34,6 +34,16 @@ button.sekunder { background: #667; }
 table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
 th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
 
+/* Diagram batang (SVG) */
+.grafik { width: 100%; height: auto; }
+.grid { stroke: #e2e6ec; stroke-width: 1; }
+.sumbu { font-size: 11px; fill: #667; text-anchor: end; }
+.nilai { font-size: 13px; font-weight: bold; fill: #1d2a3d; text-anchor: middle; }
+.label-gol { font-size: 14px; font-weight: bold; fill: #1d2a3d; text-anchor: middle; }
+.svg-aman { fill: #17785f; }
+.svg-menipis { fill: #d98a00; }
+.svg-kritis { fill: #b0173f; }
+
 @media (max-width: 560px) {
     .stok { grid-template-columns: repeat(2, 1fr); }
 }
