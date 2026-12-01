@@ -1,0 +1,18 @@
+{
+    "stok": {
+        "A": 10,
+        "B": 10,
+        "AB": 5,
+        "O": 12
+    },
+    "antrean": [
+        {
+            "nama": "Malahananragilius",
+            "usia": 20,
+            "berat": 50,
+            "hb": 13,
+            "golongan": "A"
+        }
+    ],
+    "riwayat": []
+}

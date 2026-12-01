@@ -1,0 +1,39 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #f3f5f8;
+    color: #1d2a3d;
+}
+h1 { margin-bottom: 0; color: #b0173f; }
+.sub { color: #667; font-size: 14px; }
+section {
+    background: #fff;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 8px;
+}
+.pesan { background: #fff3cd; padding: 10px 14px; border-radius: 6px; }
+
+.stok { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.kotak { padding: 12px; border-radius: 8px; text-align: center; border: 2px solid; }
+.kotak .angka { display: block; font-size: 28px; font-weight: bold; }
+.aman { border-color: #17785f; }
+.menipis { border-color: #d98a00; }
+.kritis { border-color: #b0173f; background: #fdeaee; }
+
+form label { display: block; margin-bottom: 10px; font-weight: bold; }
+form input, form select { display: block; width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+button {
+    background: #b0173f; color: #fff; border: 0;
+    padding: 10px 16px; border-radius: 6px; cursor: pointer;
+}
+button.sekunder { background: #667; }
+
+table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+
+@media (max-width: 560px) {
+    .stok { grid-template-columns: repeat(2, 1fr); }
+}
